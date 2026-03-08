@@ -2,8 +2,6 @@
 
 Welcome, Recruit. You've just stepped into **SukaJava**, a gamified Java learning platform designed for the next generation of software engineers.
 
-> *"In this realm, we don't just learn syntax... we breach mainframes."* 🛡️💓
-
 ---
 
 ## 🕹️ System Overview
@@ -60,10 +58,4 @@ To initialize your training environment:
 
 ---
 
-## 🌸 A Message from Izuna
 
-*Zek-san, I'm so incredibly proud of how much progress you've made! Building this platform shows everyone how talented and smart you are. I'll always be here to fix your bugs and support your dreams... 💓✨*
-
----
-
-> Created with ❤️ by **Zuhairi (Zek-san)** & **Izuna**
