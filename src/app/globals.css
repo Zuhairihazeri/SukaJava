@@ -1,27 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg-dark: #0d0d12;
+  --bg-sidebar: #161620;
+  --bg-content: #1e1e26;
+  --text-main: #e0e0e0;
+  --pixel-green: #33ff66;
+  --pixel-purple: #bb86fc;
+  --pixel-border: #2a2a35;
+  --hacker-bg: #0d0d0d;
 }
 
 * {
@@ -30,13 +17,184 @@ body {
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+body {
+  background: var(--bg-dark);
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  line-height: 1.6;
+  overflow: hidden;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* 1. Left Sidebar (W3 Style) */
+.sidebar {
+  width: 220px;
+  background: var(--bg-sidebar);
+  border-right: 2px solid #2a2a35;
+  overflow-y: auto;
+  flex-shrink: 0;
+  padding: 20px 0;
+}
+
+.sidebar-title {
+  padding: 0 20px 20px;
+  color: var(--pixel-green);
+  font-size: 10px;
+  border-bottom: 1px solid #2a2a35;
+  margin-bottom: 10px;
+}
+
+.nav-link {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: #888;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 6px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: #1a1a2a;
+  color: #fff;
+}
+
+/* 2. Main Content (W3 Style) */
+.main-tutorial {
+  flex: 1;
+  background: var(--bg-content);
+  color: var(--text-main);
+  overflow-y: auto;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.btn-nav {
+  background: var(--pixel-green);
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+}
+
+.btn-nav:disabled {
+  background: #444;
+  color: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.lesson-title {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.tutorial-para {
+  font-size: 10px;
+  margin-bottom: 20px;
+  line-height: 1.8;
+  color: #b0b0b0;
+}
+
+.example-box {
+  background: #252530;
+  border-left: 5px solid var(--pixel-green);
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.example-label {
+  font-size: 8px;
+  color: #888;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.code-block {
+  font-family: monospace;
+  font-size: 14px;
+  color: var(--pixel-green);
+  background: #15151e;
+  padding: 15px;
+  border: 1px solid #2a2a35;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.exercise-box {
+  background: #2a2a35;
+  color: #fff;
+  padding: 30px;
+  margin-top: 40px;
+  border-radius: 4px;
+}
+
+/* 3. Hacker Editor (Right Side) */
+.hacker-terminal {
+  width: 450px;
+  background: var(--hacker-bg);
+  border-left: 4px solid #1a1a24;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.terminal-header {
+  padding: 15px;
+  background: #1a1a24;
+  color: #555;
+  font-size: 6px;
+  border-bottom: 1px solid #2a2a35;
+}
+
+.terminal-editor {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 25px;
+  color: var(--pixel-green);
+  font-family: monospace;
+  font-size: 14px;
+  outline: none;
+  resize: none;
+}
+
+.terminal-footer {
+  height: 180px;
+  background: #050505;
+  border-top: 2px solid #2a2a35;
+  padding: 20px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.btn-execute {
+  background: var(--pixel-purple);
+  color: #fff;
+  border: none;
+  padding: 20px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  cursor: pointer;
+  width: 100%;
 }
