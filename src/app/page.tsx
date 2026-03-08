@@ -30,16 +30,64 @@ export default function Home() {
     setTimeout(() => {
       setIsCompiling(false);
       
-      // Normalized strings for easier matching
-      const userCodeClean = code.toLowerCase().replace(/\s/g, "");
-      const expectedClean = currentLevel.expectedOutput.toLowerCase().replace(/\s/g, "");
-      
-      // Check if user code contains the expected output (case-insensitive and whitespace-insensitive)
-      const isCorrect = userCodeClean.includes(expectedClean) || 
-                       (currentLevel.id === 0 && userCodeClean.includes("helloworld")) ||
-                       (currentLevel.id === 1 && userCodeClean.includes("hellosyntax"));
+      try {
+        // 1. Extract all variable declarations
+        const vars: Record<string, string> = {};
+        const varRegex = /(?:String|int|float|boolean|char)\s+([a-zA-Z0-9_]+)\s*=\s*(.*?);/g;
+        let varMatch;
+        while ((varMatch = varRegex.exec(code)) !== null) {
+          let value = varMatch[2].trim();
+          if (value.startsWith("\"") && value.endsWith("\"")) value = value.slice(1, -1);
+          vars[varMatch[1]] = value;
+        }
 
-      setOutput(isCorrect ? currentLevel.expectedOutput : "ERROR: INCORRECT PROTOCOL DETECTED");
+        // 2. Find and "execute" all println calls
+        const printlnRegex = /System\.out\.println\s*\((.*?)\)\s*;/g;
+        const matches = [...code.matchAll(printlnRegex)];
+        
+        if (matches.length === 0) {
+          setOutput("ERROR: NO OUTPUT COMMANDS DETECTED");
+          return;
+        }
+
+        const simulatedOutput = matches.map(m => {
+          const content = m[1].trim();
+          
+          // Case: String literal "..."
+          if (content.startsWith("\"") && content.endsWith("\"")) {
+            return content.slice(1, -1);
+          }
+          
+          // Case: Variable or Number/Boolean literal
+          if (vars[content] !== undefined) return vars[content];
+          
+          // Case: Concatenation (simple "Hello " + name)
+          if (content.includes("+")) {
+            return content.split("+").map(part => {
+              const p = part.trim();
+              if (p.startsWith("\"") && p.endsWith("\"")) return p.slice(1, -1);
+              return vars[p] || p;
+            }).join("");
+          }
+
+          return content;
+        }).join("\n");
+
+        setOutput(simulatedOutput);
+
+        // 3. Check if the output matches the goal
+        const isGoalMet = simulatedOutput.toLowerCase().replace(/\s/g, "") === 
+                         currentLevel.expectedOutput.toLowerCase().replace(/\s/g, "");
+        
+        if (!isGoalMet && currentLevel.id === 0 && simulatedOutput.toLowerCase().includes("helloworld")) {
+          // Special case for Level 0 success
+        } else if (!isGoalMet) {
+          // Optional: Add a subtle hint that output doesn't match the level goal
+          console.log("Mission Goal Not Yet Met");
+        }
+      } catch (err) {
+        setOutput("ERROR: SYNTAX BREACH DETECTED");
+      }
     }, 1000);
   };
 
