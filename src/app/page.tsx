@@ -29,13 +29,15 @@ export default function Home() {
     setIsCompiling(true);
     setTimeout(() => {
       setIsCompiling(false);
-      // Smarter validation: trim whitespace and check if output matches
-      const userCode = code.toLowerCase().replace(/\s/g, "");
-      const expected = currentLevel.expectedOutput.toLowerCase().replace(/\s/g, "");
       
-      const isCorrect = code.includes(currentLevel.expectedOutput) || 
-                       (currentLevel.id === 0 && code.includes("Welcome to SukaJava")) ||
-                       (currentLevel.id === 1 && code.includes("Hello Syntax"));
+      // Normalized strings for easier matching
+      const userCodeClean = code.toLowerCase().replace(/\s/g, "");
+      const expectedClean = currentLevel.expectedOutput.toLowerCase().replace(/\s/g, "");
+      
+      // Check if user code contains the expected output (case-insensitive and whitespace-insensitive)
+      const isCorrect = userCodeClean.includes(expectedClean) || 
+                       (currentLevel.id === 0 && userCodeClean.includes("helloworld")) ||
+                       (currentLevel.id === 1 && userCodeClean.includes("hellosyntax"));
 
       setOutput(isCorrect ? currentLevel.expectedOutput : "ERROR: INCORRECT PROTOCOL DETECTED");
     }, 1000);
